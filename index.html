@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0F3B2D">
+  <title>Santa Dev</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <canvas id="game" width="800" height="600" aria-hidden="true"></canvas>
+
+    <header>
+      <h1>Santa Dev</h1>
+      <div class="hud">
+        <p class="hud-label">Puntaje</p>
+        <p class="score" id="score">0</p>
+        <p class="meta" id="meta">0 estrellas · velocidad 1</p>
+        <p class="best">Récord <strong id="best">0</strong></p>
+      </div>
+    </header>
+
+    <p id="toast" role="status"></p>
+
+    <div id="overlay" class="ready">
+      <h2 id="headline" hidden>Fin de la ronda</h2>
+      <p id="message">Salta los bugs que vienen de frente y recoge estrellas.<br>Cada 10 estrellas, la velocidad sube.</p>
+      <p id="result" hidden></p>
+      <button id="restart" type="button" hidden>Reiniciar</button>
+      <p id="hint">Espacio o toque para empezar</p>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

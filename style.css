@@ -1,0 +1,226 @@
+:root {
+  --green: #0f3b2d;
+  --red: #c41e3a;
+  --gold: #e8b84a;
+  --cream: #fff8e7;
+  --ink: #06241b;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--green);
+  color: var(--cream);
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+body {
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+}
+
+#app {
+  position: relative;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--green);
+}
+
+canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding: calc(14px + env(safe-area-inset-top)) 20px 0;
+  pointer-events: none;
+}
+
+h1,
+h2,
+#restart,
+.score {
+  font-family: "Mountains of Christmas", cursive;
+  font-weight: 700;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.6rem, 7vw, 4.6rem);
+  line-height: 0.85;
+  letter-spacing: 0.01em;
+  color: var(--cream);
+  text-shadow: 0 3px 0 var(--red), 0 8px 18px rgba(6, 36, 27, 0.45);
+}
+
+.hud {
+  text-align: right;
+}
+
+.hud-label,
+.best,
+.meta {
+  margin: 0;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+}
+
+.score {
+  margin: 0;
+  font-size: clamp(2.4rem, 6vw, 3.6rem);
+  line-height: 0.9;
+  color: var(--gold);
+  text-shadow: 0 2px 0 var(--ink);
+}
+
+.meta {
+  margin-top: 4px;
+  letter-spacing: 0.06em;
+  text-transform: none;
+  font-size: 0.85rem;
+  color: var(--cream);
+}
+
+.best {
+  margin-top: 2px;
+  color: var(--gold);
+}
+
+.best strong {
+  font-weight: 700;
+}
+
+#toast {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: 18%;
+  margin: 0;
+  transform: translateX(-50%) translateY(8px);
+  font-family: "Mountains of Christmas", cursive;
+  font-size: clamp(2.2rem, 6vw, 3.4rem);
+  color: var(--gold);
+  text-shadow: 0 3px 0 var(--red);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+#toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+#overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 24px 22px calc(36px + env(safe-area-inset-bottom));
+  text-align: center;
+  background: linear-gradient(to top, rgba(6, 36, 27, 0.78), rgba(6, 36, 27, 0.05) 55%);
+}
+
+#overlay[hidden] {
+  display: none !important;
+}
+
+#overlay.dead {
+  justify-content: center;
+  background: rgba(6, 36, 27, 0.62);
+}
+
+h2 {
+  margin: 0;
+  font-size: clamp(3rem, 9vw, 5.2rem);
+  line-height: 0.9;
+  color: var(--cream);
+  text-shadow: 0 4px 0 var(--red);
+}
+
+#message {
+  max-width: 34rem;
+  margin: 0;
+  font-size: clamp(1rem, 2.4vw, 1.25rem);
+  line-height: 1.45;
+}
+
+#result {
+  margin: 0;
+  font-family: "Mountains of Christmas", cursive;
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  color: var(--gold);
+}
+
+#hint {
+  margin: 4px 0 0;
+  padding: 8px 14px;
+  border: 2px solid var(--gold);
+  border-radius: 999px;
+  color: var(--gold);
+  letter-spacing: 0.04em;
+}
+
+#restart {
+  min-height: 64px;
+  margin-top: 8px;
+  padding: 8px 36px 12px;
+  border: 3px solid var(--gold);
+  border-radius: 999px;
+  background: var(--red);
+  color: var(--cream);
+  font-size: 2.4rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 6px 0 #7d1024;
+}
+
+#restart:hover {
+  transform: translateY(-1px);
+}
+
+#restart:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #7d1024;
+}
+
+#restart:focus-visible {
+  outline: 3px solid var(--cream);
+  outline-offset: 4px;
+}
+
+@media (max-width: 640px) {
+  header {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .hud-label,
+  .best {
+    letter-spacing: 0.08em;
+  }
+}
