@@ -29,5 +29,12 @@
   let pointerStartedAt=-Infinity;
   button.addEventListener('pointerdown',e=>{if(e.button!==0)return;e.preventDefault();pointerStartedAt=performance.now();activateButton()});
   button.addEventListener('click',()=>{if(performance.now()-pointerStartedAt<500)return;activateButton()});
-  let touch=null;canvas.addEventListener('touchstart',e=>{let t=e.changedTouches[0];touch={x:t.clientX,y:t.clientY}},{passive:true});canvas.addEventListener('touchend',e=>{if(!touch)return;let t=e.changedTouches[0],dx=t.clientX-touch.x,dy=t.clientY-touch.y;if(Math.max(Math.abs(dx),Math.abs(dy))>24){if(Math.abs(dx)>Math.abs(dy))turn(Math.sign(dx),0);else turn(0,Math.sign(dy))}touch=null},{passive:true});
+  // Swipe: turn as soon as the finger passes the threshold (no need to lift), then re-anchor so chained swipes work.
+  let touch=null;const SW=18;
+  const swStart=e=>{if(e.target.closest&&e.target.closest('button,a'))return;let t=e.changedTouches[0];touch={x:t.clientX,y:t.clientY}};
+  const swMove=e=>{if(!touch)return;e.preventDefault();let t=e.changedTouches[0],dx=t.clientX-touch.x,dy=t.clientY-touch.y;if(Math.max(Math.abs(dx),Math.abs(dy))<SW)return;if(Math.abs(dx)>Math.abs(dy))turn(Math.sign(dx),0);else turn(0,Math.sign(dy));touch={x:t.clientX,y:t.clientY}};
+  const swEnd=()=>{touch=null};
+  addEventListener('touchstart',swStart,{passive:true});addEventListener('touchmove',swMove,{passive:false});addEventListener('touchend',swEnd,{passive:true});addEventListener('touchcancel',swEnd,{passive:true});
+  // On-screen D-pad (shown only on touch devices)
+  document.querySelectorAll('.dpad button').forEach(b=>{let d=b.dataset.d.split(',').map(Number);b.addEventListener('pointerdown',e=>{e.preventDefault();turn(d[0],d[1])})});
 })();

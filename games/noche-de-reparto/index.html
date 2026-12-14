@@ -15,7 +15,7 @@
   <canvas id="game" aria-label="Tablero del juego"></canvas>
   <header><h1>Noche de<br><span>Reparto</span></h1><div class="scoreboard" aria-live="polite"><div class="stat"><small>Puntos</small><strong id="score">0</strong></div><div class="stat"><small>Récord</small><strong id="best">0</strong></div></div></header>
   <div id="stage"><section class="panel" id="panel"><h2 id="title">¡A repartir!</h2><p id="copy">Recoge regalos, esquiva los árboles y no te cruces con tu propia carga. Usa las flechas o desliza.</p><button id="start" type="button">Empezar</button></section></div>
-  <a class="back" href="../../index.html">← Todos los juegos</a><button class="sound" id="sound" type="button" aria-pressed="true">Sonido: sí</button><p class="tip">Flechas para girar · Desliza en móvil · P pausa</p>
+  <a class="back" href="../../index.html">← Todos los juegos</a><button class="sound" id="sound" type="button" aria-pressed="true">Sonido: sí</button><div class="dpad" aria-label="Controles"><button type="button" data-d="0,-1" aria-label="Arriba">▲</button><button type="button" data-d="-1,0" aria-label="Izquierda">◀</button><button type="button" data-d="1,0" aria-label="Derecha">▶</button><button type="button" data-d="0,1" aria-label="Abajo">▼</button></div><p class="tip">Flechas para girar · Desliza en móvil · P pausa</p>
 </main>
 <script src="game.js"></script>
 <!-- Lista de comprobación manual (no ejecutada en esta entrega):
