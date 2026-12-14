@@ -1,39 +1,34 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-  <meta name="theme-color" content="#0F3B2D">
-  <title>Santa Dev</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f3b2d">
+  <title>Santa Dev · Juegos de Navidad</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <style>
+    :root{--green:#0f3b2d;--red:#c41e3a;--gold:#e8b84a;--cream:#fff8e7;--ink:#06241b}
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;min-height:100vh;color:var(--cream);font:16px/1.5 "Segoe UI",system-ui,sans-serif;background:var(--green);overflow-x:hidden}
+    .snow{position:fixed;inset:0;pointer-events:none;opacity:.48;background-image:radial-gradient(2px 2px at 32px 46px,#fff8e7 98%,transparent),radial-gradient(1.5px 1.5px at 118px 137px,#fff8e7 98%,transparent),radial-gradient(2px 2px at 222px 77px,#fff8e7 98%,transparent),radial-gradient(1px 1px at 76px 226px,#fff8e7 98%,transparent);background-size:260px 280px;animation:drift 18s linear infinite}@keyframes drift{to{background-position:0 280px}}
+    main{position:relative;width:min(1050px,100% - 40px);margin:auto;padding:clamp(48px,8vw,90px) 0 48px}header{display:grid;grid-template-columns:1fr auto;align-items:center;gap:24px;margin-bottom:42px}header p{font-weight:700;color:var(--gold);margin:0 0 8px}h1,h2,.brand{font-family:"Mountains of Christmas",cursive;font-weight:700}h1{font-size:clamp(3.4rem,9vw,6rem);line-height:.82;margin:0 0 20px;color:var(--cream);text-shadow:0 4px 0 var(--red),0 8px 18px #06241b99}header .intro{color:var(--cream);font-size:1.08rem;max-width:47ch}
+    .hero-art{width:clamp(155px,24vw,260px);height:auto;filter:drop-shadow(0 12px 12px #06241b66)}.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px}.game{position:relative;overflow:hidden;min-height:305px;padding:24px 26px 26px;border:3px solid var(--gold);border-radius:24px;background:rgba(6,36,27,.52);box-shadow:0 8px 0 #06241b66;display:flex;flex-direction:column;align-items:flex-start}.game::before{content:"";position:absolute;inset:8px;border:1px solid #fff8e744;border-radius:16px;pointer-events:none}.game h2{position:relative;font-size:2.3rem;line-height:.95;margin:10px 0 8px;text-shadow:0 2px 0 var(--red)}.game p{position:relative;color:var(--cream);margin:0 0 22px;max-width:38ch}.art{height:128px;width:100%;display:flex;align-items:center;justify-content:center}.art svg{height:100%;max-width:100%;overflow:visible}.game a{position:relative;margin-top:auto;color:var(--cream);background:var(--red);border:2px solid var(--gold);border-radius:999px;padding:9px 20px 11px;text-decoration:none;font:700 1.25rem "Mountains of Christmas",cursive;box-shadow:0 4px 0 #7d1024;transition:transform .15s,box-shadow .15s}.game a:hover{transform:translateY(-2px);box-shadow:0 6px 0 #7d1024}.game a:active{transform:translateY(2px);box-shadow:0 2px 0 #7d1024}.game a:focus-visible{outline:3px solid white;outline-offset:4px}footer{margin-top:34px;color:#d6e6d4;font-size:.9rem;text-align:center}
+    @media(max-width:620px){main{width:min(100% - 28px,1050px);padding-top:44px}header{grid-template-columns:1fr auto;gap:8px;margin-bottom:30px}.hero-art{width:105px}header .intro{font-size:.98rem}.game{min-height:285px;padding:19px 20px 22px}.art{height:112px}}
+    @media(prefers-reduced-motion:reduce){.snow{animation:none}.game a{transition:none}}
+  </style>
 </head>
 <body>
-  <div id="app">
-    <canvas id="game" width="800" height="600" aria-hidden="true"></canvas>
-
+  <div class="snow" aria-hidden="true"></div><main>
     <header>
-      <h1>Santa Dev</h1>
-      <div class="hud">
-        <p class="hud-label">Puntaje</p>
-        <p class="score" id="score">0</p>
-        <p class="meta" id="meta">0 estrellas · velocidad 1</p>
-        <p class="best">Récord <strong id="best">0</strong></p>
-      </div>
+      <div><p>Dos retos para una noche larga</p><h1>Juegos de<br>Navidad</h1><div class="intro">Ayuda a Santa a repartir alegría antes de que amanezca.</div></div>
+      <svg class="hero-art" viewBox="0 0 250 190" role="img" aria-label="Santa en su trineo bajo las estrellas"><path d="M25 143h185l-18 20H69q-30 0-44-20Z" fill="#c41e3a" stroke="#e8b84a" stroke-width="7" stroke-linejoin="round"/><path d="M43 165q22 18 60 10h93" fill="none" stroke="#e8b84a" stroke-width="7" stroke-linecap="round"/><path d="M66 141 53 111l18-26 36 2 20 37-12 17Z" fill="#fff8e7" stroke="#06241b" stroke-width="5"/><path d="m55 91 14-29 32 12 9 20Z" fill="#c41e3a" stroke="#fff8e7" stroke-width="5"/><circle cx="71" cy="65" r="9" fill="#e8b84a"/><circle cx="83" cy="108" r="4" fill="#06241b"/><path d="M66 119q17 15 33-1" fill="none" stroke="#fff8e7" stroke-width="8" stroke-linecap="round"/><rect x="131" y="96" width="46" height="43" rx="5" fill="#0f3b2d" stroke="#e8b84a" stroke-width="5"/><path d="M151 97v42m-20-24h46" stroke="#c41e3a" stroke-width="8"/><path d="m197 51 6 13 14 1-10 9 3 14-13-7-12 7 3-14-10-9 14-1Z" fill="#e8b84a"/></svg>
     </header>
-
-    <p id="toast" role="status"></p>
-
-    <div id="overlay" class="ready">
-      <h2 id="headline" hidden>Fin de la ronda</h2>
-      <p id="message">Salta los bugs que vienen de frente y recoge estrellas.<br>Cada 10 estrellas, la velocidad sube.</p>
-      <p id="result" hidden></p>
-      <button id="restart" type="button" hidden>Reiniciar</button>
-      <p id="hint">Espacio o toque para empezar</p>
-    </div>
-  </div>
-  <script src="game.js"></script>
+    <section class="games" aria-label="Juegos disponibles">
+      <article class="game"><div class="art" aria-hidden="true"><svg viewBox="0 0 220 135"><path d="M22 102h176l-18 20H66q-30 0-44-20Z" fill="#c41e3a" stroke="#e8b84a" stroke-width="6"/><path d="M40 123q25 17 57 9h87" fill="none" stroke="#e8b84a" stroke-width="6" stroke-linecap="round"/><path d="m66 99-12-27 18-24 31 2 17 33-12 16Z" fill="#fff8e7" stroke="#06241b" stroke-width="4"/><path d="m55 73 13-25 28 10 8 18Z" fill="#c41e3a" stroke="#fff8e7" stroke-width="4"/><circle cx="69" cy="49" r="7" fill="#e8b84a"/><path d="M67 82q15 12 28 0" fill="none" stroke="#fff8e7" stroke-width="7" stroke-linecap="round"/><circle cx="84" cy="75" r="3" fill="#06241b"/><path d="M127 85 151 58l22 27v16h-46Z" fill="#0f3b2d" stroke="#e8b84a" stroke-width="4"/><path d="m151 58 1 43m-24-22h44" stroke="#c41e3a" stroke-width="7"/></svg></div><h2>Santa Dev</h2><p>Salta los bugs, recoge estrellas y supera tu propio récord.</p><a href="games/santa-dev/index.html">Jugar Santa Dev</a></article>
+      <article class="game"><div class="art" aria-hidden="true"><svg viewBox="0 0 220 135"><path d="M16 109 42 58l26 51Zm32 0 31-70 32 70Zm96 0 27-57 29 57Z" fill="#0a2e23" stroke="#e8b84a" stroke-width="3" stroke-linejoin="round"/><path d="M18 109q65-13 184 0v13H18Z" fill="#fff8e7"/><path d="M62 83h112l-12 21h-77q-19 0-23-21Z" fill="#c41e3a" stroke="#e8b84a" stroke-width="5"/><path d="M69 105q15 11 41 5h43" fill="none" stroke="#e8b84a" stroke-width="4" stroke-linecap="round"/><rect x="98" y="57" width="25" height="24" rx="3" fill="#0f3b2d" stroke="#e8b84a" stroke-width="3"/><path d="M108 58v22m-10-12h25" stroke="#c41e3a" stroke-width="5"/><path d="m82 35 4 9 10 1-8 6 3 10-9-5-9 5 2-10-7-6 10-1Z" fill="#e8b84a"/></svg></div><h2>Noche de Reparto</h2><p>Recoge regalos, esquiva los árboles y guía a Santa por la nieve.</p><a href="games/noche-de-reparto/index.html">Jugar Noche de Reparto</a></article>
+    </section>
+    <footer>Hecho para jugar en teclado o pantalla táctil.</footer>
+  </main>
 </body>
 </html>
