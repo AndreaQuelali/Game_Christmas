@@ -741,7 +741,7 @@
   });
 
   window.addEventListener("pointerdown", (e) => {
-    if (e.target.closest && e.target.closest("#restart")) return;
+    if (e.target.closest && e.target.closest("#restart, .back")) return;
     if (state === "dead") return;
     if (state === "ready") {
       begin();

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f3b2d">
+  <title>Memorama Navideño</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="snow" aria-hidden="true"></div>
+  <main id="app" aria-label="Juego Memorama Navideño">
+    <header>
+      <div class="title-block">
+        <h1>Memorama<br><span>Navideño</span></h1>
+        <p class="subtitle">Encuentra los 8 pares de emojis navideños.</p>
+      </div>
+      <div class="scoreboard" aria-live="polite">
+        <div class="stat">
+          <small>Intentos</small>
+          <strong id="attempts">0</strong>
+        </div>
+        <div class="stat">
+          <small>Pares</small>
+          <strong id="pairs">0 / 8</strong>
+        </div>
+      </div>
+    </header>
+
+    <section class="board-wrap" aria-label="Tablero de cartas">
+      <div id="board" class="board" role="grid" aria-label="Memorama 4 por 4"></div>
+    </section>
+
+    <footer class="controls">
+      <a class="back" href="../../index.html">← Todos los juegos</a>
+      <div class="actions">
+        <button id="restart" class="btn-secondary" type="button">Reiniciar</button>
+        <button id="sound" class="btn-secondary" type="button" aria-pressed="true">Sonido: sí</button>
+      </div>
+    </footer>
+
+    <div id="win-overlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="win-title" hidden>
+      <section class="panel">
+        <div class="win-icon" aria-hidden="true">🎄✨🎁</div>
+        <h2 id="win-title">¡Felicidades, ganaste!</h2>
+        <p id="win-message">Encontraste los 8 pares navideños en <strong>0 intentos</strong>.</p>
+        <button id="play-again" class="btn-primary" type="button">Jugar de nuevo</button>
+      </section>
+    </div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>

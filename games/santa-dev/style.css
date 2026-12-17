@@ -213,6 +213,30 @@ h2 {
   outline-offset: 4px;
 }
 
+.back {
+  position: absolute;
+  z-index: 5;
+  left: 18px;
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  padding: 6px 14px;
+  border: 2px solid var(--gold);
+  border-radius: 999px;
+  background: rgba(6, 36, 27, 0.85);
+  color: var(--cream);
+  font-size: 0.84rem;
+  text-decoration: none;
+  pointer-events: auto;
+}
+
+.back:hover {
+  color: var(--gold);
+}
+
+.back:focus-visible {
+  outline: 3px solid var(--cream);
+  outline-offset: 3px;
+}
+
 @media (max-width: 640px) {
   header {
     padding-left: 14px;
@@ -222,5 +246,9 @@ h2 {
   .hud-label,
   .best {
     letter-spacing: 0.08em;
+  }
+
+  #overlay.ready {
+    padding-bottom: calc(68px + env(safe-area-inset-bottom));
   }
 }
